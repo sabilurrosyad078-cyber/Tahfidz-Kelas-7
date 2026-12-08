@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAHFIDZ INTERAKTIF: Setoran Hafalan Baru Juz 30</title>
+  <!-- Google Fonts: Poppins untuk UI & Amiri untuk Teks Al-Qur'an -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER & NAVIGASI UTAMA -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="islamic-badge">﷽</div>
+      <div>
+        <h1>TAHFIDZ INTERAKTIF</h1>
+        <p class="subtitle">Setoran Hafalan Baru Juz 30 • Kelas VII SMP/MTs</p>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰ Menu</button>
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-btn active" data-target="beranda">🏠 Beranda</button>
+      <button class="nav-btn" data-target="pengenalan">📖 Juz 30</button>
+      <button class="nav-btn" data-target="materi">🎧 Materi Hafalan</button>
+      <button class="nav-btn" data-target="latihan">🎯 Latihan</button>
+      <button class="nav-btn" data-target="setoran">🎙️ Setoran</button>
+      <button class="nav-btn" data-target="evaluasi">📝 Evaluasi</button>
+      <button class="nav-btn" data-target="progres">📊 Progres</button>
+      <button class="nav-btn nav-guru" data-target="guru">👨‍🏫 Guru</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. HALAMAN BERANDA -->
+    <section id="beranda" class="page-section active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="pill-gold">Capaian Pembelajaran: Memahami Setoran Hafalan Baru Juz 30</span>
+          <h2>TAHFIDZ INTERAKTIF:<br />SETORAN HAFALAN BARU JUZ 30</h2>
+          <p class="hero-desc">
+            <em>"Sebaik-baik kalian adalah orang yang belajar Al-Qur'an dan mengajarkannya."</em> (HR. Bukhari).<br />
+            Mari pelajari, dengarkan murattal, latih ingatan, dan setorkan hafalan Juz 30 dengan mudah dan menyenangkan!
+          </p>
+          <div class="meta-grid">
+            <div class="meta-box"><strong>Mata Pelajaran:</strong> Tahfidz Al-Qur'an</div>
+            <div class="meta-box"><strong>Jenjang / Kelas:</strong> SMP/MTs • Kelas VII</div>
+            <div class="meta-box"><strong>Materi Pokok:</strong> Hafalan Baru Juz 30 (An-Naba' – An-Nas)</div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary btn-lg" onclick="navigateTo('pengenalan')">🚀 Mulai Belajar Sekarang</button>
+            <button class="btn-outline" onclick="toggleGuide()">📘 Petunjuk Penggunaan</button>
+          </div>
+        </div>
+        <div class="hero-illustration">
+          <!-- Ilustrasi SVG Al-Qur'an & Lentera Islami -->
+          <svg viewBox="0 0 260 240" class="quran-svg" aria-label="Ilustrasi Al-Qur'an">
+            <defs>
+              <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f5132" />
+                <stop offset="100%" stop-color="#198754" />
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#f3d06b" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="120" r="105" fill="#e8f5e9" stroke="url(#goldGrad)" stroke-width="3" stroke-dasharray="6 4" />
+            <!-- Rehal / Penyangga Qur'an -->
+            <path d="M55 190 L130 140 L205 190 L185 200 L130 162 L75 200 Z" fill="#8d5524" />
+            <!-- Mushaf Terbuka -->
+            <path d="M40 95 Q85 80 130 105 Q175 80 220 95 L215 155 Q172 135 130 155 Q88 135 45 155 Z" fill="#ffffff" stroke="url(#emeraldGrad)" stroke-width="4" />
+            <line x1="130" y1="105" x2="130" y2="155" stroke="#d4af37" stroke-width="3" />
+            <!-- Ornamen Kaligrafi Abstrak -->
+            <path d="M62 112 H112 M62 124 H112 M62 136 H100" stroke="#198754" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M148 112 H198 M148 124 H198 M160 136 H198" stroke="#198754" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Bintang Islami Atas -->
+            <polygon points="130,28 137,45 155,45 141,56 146,73 130,63 114,73 119,56 105,45 123,45" fill="url(#goldGrad)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Petunjuk Penggunaan -->
+      <div id="guideBox" class="card guide-card">
+        <h3>📘 Petunjuk Penggunaan Aplikasi & Tujuan Pembelajaran</h3>
+        <div class="two-col">
+          <div>
+            <h4>Tujuan Pembelajaran:</h4>
+            <ol>
+              <li>Mengenali 37 surah dalam Juz 30 beserta arti dan jumlah ayatnya.</li>
+              <li>Membaca ayat Al-Qur'an dengan tartil dan makhraj yang benar.</li>
+              <li>Menghafalkan ayat-ayat pilihan dalam Juz 30 secara bertahap.</li>
+              <li>Menyetorkan hafalan baru untuk dinilai langsung oleh guru.</li>
+              <li>Memantau hasil evaluasi dan perkembangan hafalan pribadi.</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Alur Belajar Siswa Kelas VII:</h4>
+            <ol>
+              <li>Buka menu <strong>Juz 30</strong> lalu pilih surah yang ditargetkan.</li>
+              <li>Pelajari di <strong>Materi Hafalan</strong> (putar murattal, gunakan mode sembunyikan ayat).</li>
+              <li>Uji ingatan di menu <strong>Latihan</strong> & <strong>Evaluasi</strong>.</li>
+              <li>Ajukan jadwal/rekaman di menu <strong>Setoran</strong> agar dinilai Guru.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU PENGENALAN JUZ 30 (37 SURAH) -->
+    <section id="pengenalan" class="page-section">
+      <div class="section-header">
+        <h2>📖 Daftar 37 Surah Juz 30 (Juz 'Amma)</h2>
+        <p>Pilih salah satu surah di bawah ini untuk mulai membaca, mendengarkan murattal, dan menghafalkannya.</p>
+        <input type="text" id="searchSurah" class="input-field" placeholder="🔍 Cari nama surah (contoh: An-Naba, Al-Ikhlas)..." />
+      </div>
+      <div id="surahGrid" class="surah-grid"></div>
+    </section>
+
+    <!-- 3. MENU MATERI HAFALAN -->
+    <section id="materi" class="page-section">
+      <div class="section-header">
+        <h2>🎧 Materi & Latihan Menghafal Ayat</h2>
+        <div class="materi-controls">
+          <select id="selectSurahMateri" class="input-field"></select>
+          <button class="btn-primary" id="btnPlayFull">▶️ Putar Murattal Surah</button>
+          <button class="btn-outline" id="btnLoopAudio">🔁 Ulangi Audio: MATI</button>
+          <button class="btn-gold" id="btnToggleHide">🙈 Sembunyikan Ayat (Uji Hafalan)</button>
+        </div>
+        <audio id="surahAudioPlayer" controls class="audio-bar"></audio>
+      </div>
+      <div id="materiInfoBanner" class="info-banner"></div>
+      <div id="ayatListContainer" class="ayat-container"></div>
+    </section>
+
+    <!-- 4. MENU LATIHAN HAFALAN (6 MODE INTERAKTIF) -->
+    <section id="latihan" class="page-section">
+      <div class="section-header">
+        <h2>🎯 Latihan Interaktif Hafalan Juz 30</h2>
+        <p>Pilih jenis permainan latihan untuk memperkuat daya ingat hafalanmu!</p>
+        <div class="tab-pills" id="latihanTabs">
+          <button class="pill-btn active" data-mode="tebakSurah">1. Tebak Surah</button>
+          <button class="pill-btn" data-mode="lengkapiAyat">2. Lengkapi Ayat</button>
+          <button class="pill-btn" data-mode="urutkanAyat">3. Urutkan Potongan Ayat</button>
+          <button class="pill-btn" data-mode="cocokJumlah">4. Cocokkan Jumlah Ayat</button>
+          <button class="pill-btn" data-mode="pilihanGanda">5. Kuis Pilihan Ganda</button>
+          <button class="pill-btn" data-mode="ulangHafalan">6. Latihan Mengulang (Tikrar)</button>
+        </div>
+      </div>
+      <div id="latihanWorkspace" class="card workspace-card"></div>
+    </section>
+
+    <!-- 5. MENU SETORAN HAFALAN -->
+    <section id="setoran" class="page-section">
+      <div class="section-header">
+        <h2>🎙️ Form Pengajuan Setoran Hafalan Baru</h2>
+        <p>Isi data setoranmu di bawah ini sebelum menyetorkan hafalan secara langsung (tatap muka) atau audio yang disetujui guru.</p>
+      </div>
+      <div class="two-col">
+        <form id="formSetoran" class="card form-card">
+          <label>Nama Lengkap Peserta Didik</label>
+          <input type="text" id="setoranNama" class="input-field" required placeholder="Contoh: Ahmad Fauzan" />
+
+          <label>Kelas</label>
+          <select id="setoranKelas" class="input-field" required>
+            <option value="VII-A">VII-A</option>
+            <option value="VII-B">VII-B</option>
+            <option value="VII-C">VII-C</option>
+            <option value="VII-D">VII-D</option>
+          </select>
+
+          <label>Tanggal Setoran</label>
+          <input type="date" id="setoranTanggal" class="input-field" required />
+
+          <label>Pilihan Surah Juz 30</label>
+          <select id="setoranSurah" class="input-field" required></select>
+
+          <label>Rentang Ayat yang Disetorkan</label>
+          <input type="text" id="setoranAyat" class="input-field" required placeholder="Contoh: Ayat 1 - 15" />
+
+          <label>Status Awal</label>
+          <select id="setoranStatus" class="input-field">
+            <option value="Sedang disetorkan">Sedang disetorkan (Siap disimak guru)</option>
+            <option value="Belum disetorkan">Belum disetorkan (Rencana target)</option>
+          </select>
+
+          <button type="submit" class="btn-primary btn-block">📤 Kirim Pengajuan Setoran ke Guru</button>
+        </form>
+
+        <div class="card rubrik-card">
+          <h3>📋 Rubrik Penilaian Setoran oleh Guru</h3>
+          <p class="notice-box">
+            <strong>Penting:</strong> Penilaian akhir ketepatan <em>makhraj</em> dan <em>tajwid</em> hanya ditetapkan oleh Guru Tahfidz melalui simakan langsung atau audio yang disetujui guru.
+          </p>
+          <ul class="rubrik-list">
+            <li><strong>1. Kelancaran Hafalan:</strong> Kemampuan melafalkan ayat tanpa tersendat atau lupa.</li>
+            <li><strong>2. Ketepatan Makhraj & Tajwid:</strong> Kesesuaian tempat keluar huruf dan hukum bacaan.</li>
+            <li><strong>3. Ketepatan Urutan Ayat:</strong> Tidak tertukar atau terlewat antar ayat.</li>
+            <li><strong>4. Kemandirian Hafalan:</strong> Tidak bergantung pada pancingan/bantuan guru.</li>
+          </ul>
+          <div class="skala-grid">
+            <span class="badge-4">4 = Sangat Baik</span>
+            <span class="badge-3">3 = Baik</span>
+            <span class="badge-2">2 = Cukup</span>
+            <span class="badge-1">1 = Perlu Bimbingan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MENU EVALUASI -->
+    <section id="evaluasi" class="page-section">
+      <div class="section-header">
+        <h2>📝 Evaluasi Pemahaman Materi Juz 30</h2>
+        <p>Kerjakan soal Pilihan Ganda dan Benar/Salah berikut. Batas Kriteria Ketuntasan Minimal (KKM) adalah <strong>75</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="two-col mb-1">
+          <div>
+            <label>Nama Peserta Didik</label>
+            <input type="text" id="evalNama" class="input-field" placeholder="Masukkan nama lengkapmu" />
+          </div>
+          <div>
+            <label>Kelas</label>
+            <select id="evalKelas" class="input-field">
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VII-C">VII-C</option>
+              <option value="VII-D">VII-D</option>
+            </select>
+          </div>
+        </div>
+        <div id="evaluasiContainer"></div>
+        <button class="btn-primary btn-lg" onclick="submitEvaluasi()">✅ Selesai & Lihat Hasil Evaluasi</button>
+        <div id="evaluasiResult" class="result-banner hidden"></div>
+      </div>
+    </section>
+
+    <!-- 7. MENU PROGRES HAFALAN -->
+    <section id="progres" class="page-section">
+      <div class="section-header">
+        <h2>📊 Progres & Riwayat Hafalan Peserta Didik</h2>
+        <div class="materi-controls">
+          <input type="text" id="filterProgresNama" class="input-field" placeholder="🔍 Ketik namamu untuk melihat progres pribadi..." />
+          <button class="btn-outline" onclick="loadServerData()">🔄 Segarkan Data</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="statSurah">0</span>
+          <span class="stat-label">Surah Dipelajari</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statAyat">0</span>
+          <span class="stat-label">Ayat Dihafalkan</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statTuntas">0</span>
+          <span class="stat-label">Setoran Tuntas</span>
+        </div>
+      </div>
+
+      <div class="card mb-1">
+        <h3>📈 Grafik Perkembangan Hafalan (Ayat Ditandai Hafal per Surah)</h3>
+        <div id="progresChart" class="chart-bars"></div>
+      </div>
+
+      <div class="card table-responsive">
+        <h3>📜 Riwayat Setoran Hafalan</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Nama Siswa</th>
+              <th>Kelas</th>
+              <th>Surah & Ayat</th>
+              <th>Nilai (K/T/U/M)</th>
+              <th>Status</th>
+              <th>Catatan Guru</th>
+            </tr>
+          </thead>
+          <tbody id="tabelRiwayatBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. MENU GURU (DILINDUNGI AUTENTIKASI) -->
+    <section id="guru" class="page-section">
+      <div id="guruLoginBox" class="card login-card">
+        <h2>🔐 Area Khusus Guru Tahfidz</h2>
+        <p>Masukkan kata sandi guru untuk mengelola penilaian setoran, memantau peserta didik, dan mencetak laporan Google Docs.</p>
+        <input type="password" id="guruPasswordInput" class="input-field" placeholder="Masukkan kata sandi guru..." />
+        <button class="btn-primary btn-block" onclick="loginGuru()">🔓 Masuk Halaman Guru</button>
+      </div>
+
+      <div id="guruDashboard" class="hidden">
+        <div class="section-header flex-between">
+          <div>
+            <h2>👨‍🏫 Dashboard Manajemen Setoran & Penilaian Guru</h2>
+            <p>Kelola nilai indikator (1–4), ubah status ketuntasan, dan terbitkan laporan Google Docs.</p>
+          </div>
+          <div>
+            <button class="btn-outline" onclick="window.print()">🖨️ Cetak Rekap</button>
+            <button class="btn-danger" onclick="logoutGuru()">Keluar</button>
+          </div>
+        </div>
+
+        <div class="card table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID / Tanggal</th>
+                <th>Siswa (Kelas)</th>
+                <th>Surah & Ayat</th>
+                <th>Status Saat Ini</th>
+                <th>Aksi Penilaian & Laporan</th>
+              </tr>
+            </thead>
+            <tbody id="guruSetoranBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Modal / Panel Input Nilai Guru -->
+        <div id="panelNilaiGuru" class="card hidden mt-1 border-gold">
+          <h3>✍️ Form Penilaian Setoran: <span id="labelSiswaDinilai"></span></h3>
+          <input type="hidden" id="editIdSetoran" />
+          <div class="four-col">
+            <div>
+              <label>1. Kelancaran (1-4)</label>
+              <select id="nilaiKelancaran" class="input-field">
+                <option value="4">4 - Sangat Baik</option>
+                <option value="3">3 - Baik</option>
+                <option value="2">2 - Cukup</option>
+                <option value="1">1 - Perlu Bimbingan</option>
+              </select>
+            </div>
+            <div>
+              <label>2. Makhraj & Tajwid (1-4)</label>
+              <select id="nilaiTajwid" class="input-field">
+                <option value="4">4 - Sangat Baik</option>
+                <option value="3">3 - Baik</option>
+                <option value="2">2 - Cukup</option>
+                <option value="1">1 - Perlu Bimbingan</option>
+              </select>
+            </div>
+            <div>
+              <label>3. Urutan Ayat (1-4)</label>
+              <select id="nilaiUrutan" class="input-field">
+                <option value="4">4 - Sangat Baik</option>
+                <option value="3">3 - Baik</option>
+                <option value="2">2 - Cukup</option>
+                <option value="1">1 - Perlu Bimbingan</option>
+              </select>
+            </div>
+            <div>
+              <label>4. Kemandirian (1-4)</label>
+              <select id="nilaiKemandirian" class="input-field">
+                <option value="4">4 - Sangat Baik</option>
+                <option value="3">3 - Baik</option>
+                <option value="2">2 - Cukup</option>
+                <option value="1">1 - Perlu Bimbingan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col mt-1">
+            <div>
+              <label>Status Ketuntasan Setoran</label>
+              <select id="editStatusSetoran" class="input-field">
+                <option value="Tuntas">Tuntas</option>
+                <option value="Perlu mengulang">Perlu mengulang</option>
+                <option value="Sedang disetorkan">Sedang disetorkan</option>
+                <option value="Belum disetorkan">Belum disetorkan</option>
+              </select>
+            </div>
+            <div>
+              <label>Jumlah Ayat Tuntas (untuk akumulasi progres)</label>
+              <input type="number" id="editJumlahAyat" class="input-field" value="5" min="1" />
+            </div>
+          </div>
+
+          <label class="mt-1">Catatan Perbaikan & Motivasi Guru</label>
+          <textarea id="editCatatanGuru" class="input-field" rows="3" placeholder="Contoh: Bacaan mad thabi'i sudah baik, perhatikan kembali dengung ikhfa pada ayat ke-4."></textarea>
+
+          <div class="hero-actions mt-1">
+            <button class="btn-primary" onclick="simpanNilaiGuru()">💾 Simpan Nilai ke Spreadsheet</button>
+            <button class="btn-gold" onclick="buatLaporanGoogleDocs()">📄 Buat Laporan Google Docs</button>
+            <button class="btn-outline" onclick="document.getElementById('panelNilaiGuru').classList.add('hidden')">Batal</button>
+          </div>
+          <div id="docsLinkResult" class="mt-1"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Media Pembelajaran Interaktif Tahfidz Kelas VII SMP/MTs • Tema Islami Modern • Terintegrasi Google Workspace</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
